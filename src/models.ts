@@ -197,6 +197,14 @@ const BUILTIN_ALIASES: Record<string, string> = {
   'kimi-auto':                     'kimi-k2-thinking',
   'kimi-code':                     'kimi-k2-thinking',
   'kimi-for-coding':               'kimi-k2-thinking',
+  // reasonix / CodeWhale can record a DeepSeek provider-entry NAME (not the API
+  // model id) for a session. The default entry `deepseek-flash` resolves to API
+  // model `deepseek-v4-flash`, `deepseek-pro` to `deepseek-v4-pro` — both of
+  // which exist verbatim as priced keys in the LiteLLM snapshot. Map the entry
+  // names onto the priced ids so cost lands on the real v4 SKU rather than the
+  // generic deepseek-chat tier. (The `deepseek-v4-*` ids pass straight through.)
+  'deepseek-flash':                'deepseek-v4-flash',
+  'deepseek-pro':                  'deepseek-v4-pro',
   // Cursor emits dot-version tier-last names plus tier/reasoning suffixes
   // that LiteLLM does not index (`-high`, `-low`, `-medium`, `-thinking`,
   // `-high-thinking`, `-fast-mode`). Missing aliases here surface as $0 in

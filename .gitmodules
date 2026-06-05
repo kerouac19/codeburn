@@ -1,0 +1,7 @@
+[submodule "vendor/DeepSeek-Reasonix"]
+	path = vendor/DeepSeek-Reasonix
+	url = git@github.com:esengine/DeepSeek-Reasonix.git
+	branch = main-v2
+[submodule "vendor/CodeWhale"]
+	path = vendor/CodeWhale
+	url = git@github.com:Hmbown/CodeWhale.git
